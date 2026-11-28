@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok bağlantısı</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body><main>
+<h1>TikTok bağlantısı</h1>
+<p id="durum" class="soluk">KlipAtölyesi uygulamasına aktarılıyor…</p>
+<script>
+/* TikTok yalnizca kayitli HTTPS adresine geri doner. Bu sayfa gelen yetki kodunu, ayni bilgisayarda calisan
+   KickKlip'e (yalnizca 127.0.0.1) iletir; kodu hicbir yere kaydetmez ya da baska bir adrese gondermez. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var izinli = ["code", "state", "scopes", "error", "error_description"], hedef = new URLSearchParams();
+  izinli.forEach(function (k) { if (q.has(k)) hedef.set(k, q.get(k)); });
+  if (!hedef.has("code") && !hedef.has("error")) { document.getElementById("durum").textContent = "Bu sayfa yalnızca TikTok bağlantısı sırasında kullanılır."; return; }
+  location.replace("http://127.0.0.1:5757/tiktok/geri?" + hedef.toString());
+})();
+</script>
+</main></body>
+</html>
